@@ -123,11 +123,12 @@ body main.draft-main.draft-clean-main{display:flex!important;flex-direction:colu
 .draft-document-picker{display:grid;gap:5px;color:var(--muted);font-size:11px;font-weight:750}.draft-document-picker select{min-width:205px;min-height:42px;padding:8px 34px 8px 11px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-weight:650}.draft-head-actions{align-items:end}@media(max-width:760px){.draft-page-head{align-items:flex-start}.draft-head-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;align-items:end}.draft-document-picker select{width:100%;min-width:0}.draft-head-actions .pil{white-space:nowrap}}
 
 /* Diagnostik residual: hitungan PACF terlihat dan ramah layar kecil. */
-.pacf-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+.pacf-counts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:4px 0 12px}
 .pacf-count-item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 6px;min-width:0;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--blue-pale)}
 .pacf-count-item>div{display:flex;align-items:baseline;gap:5px;min-width:0}.pacf-count-item>div>strong{color:var(--ink);font-size:12px}.pacf-count-item>div>b{margin-left:auto;color:var(--brand-dark);font-size:16px;font-variant-numeric:tabular-nums}.pacf-count-item>div>span,.pacf-count-item small{color:var(--muted);font-size:10px}
 .pacf-count-track{grid-column:1/-1;height:5px;overflow:hidden;border-radius:5px;background:var(--line)}.pacf-count-track i{display:block;height:100%;border-radius:inherit;background:var(--brand)}.pacf-count-item>small{grid-column:1/-1;margin-top:-5px}
 #pacf-weight-help{max-width:220px;color:var(--muted);font-size:10px;font-weight:400;line-height:1.35}.resid-point-detail{min-height:22px;margin:8px 0;color:var(--ink);font-size:12px}#resid-scatter circle:focus{outline:none;stroke:var(--fokus);stroke-width:3}
+@media(max-width:1000px){.pacf-counts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.residual-card{overflow-x:hidden}.residual-plot{width:100%;min-width:0;max-width:100%}.pacf-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.residual-controls label{align-content:start}}
 
 /* Diagnostik residual: kontrol sejajar, tabel Moran, dan PACF tiap wilayah. */

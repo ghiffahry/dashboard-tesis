@@ -25,8 +25,8 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Pisahkan pembacaan spasial, temporal, dan spasial-temporal; Moran utama tetap memakai kemiskinan sebagai respons Y.
 - [x] Scatterplot Moran dapat dipilih menurut tahun dan bobot spasial, dengan detail wilayah saat titik dipilih.
 - [ ] Tambahkan tabel hasil uji yang menampilkan statistik, p-value, jumlah permutasi, bobot, dan status FDR dalam satu format konsisten.
-- [x] Tampilkan tabel Moran galat per tahun, model, dan bobot di bawah scatterplot; klik tahun untuk memperbarui plot.
-- [x] Sediakan filter PACF individual berdasarkan wilayah, struktur model, dan bobot tanpa menghilangkan ringkasan antarwilayah.
+- [x] Tampilkan tabel Moran galat per tahun, model, dan bobot di bawah scatterplot; klik tahun untuk memperbarui plot. Status hanya “Nyata” atau “Tidak nyata”, disertai p-value.
+- [x] Sediakan PACF hingga lag 6 untuk wilayah, model, dan bobot tanpa menghilangkan ringkasan antarwilayah.
 - [x] Tambahkan sensitivitas Moran terhadap bobot Queen dan jarak sebagai perbandingan deskriptif yang jelas.
 - [x] Tambahkan scatterplot Moran galat model dalam sel agregat, dengan pilihan tahun, struktur model, dan bobot.
 - [x] Tambahkan ringkasan PACF galat temporal berupa median, rentang kuartil, dan hitungan di luar batas acuan per lag.
@@ -102,7 +102,7 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 
 
 
-## Audit dan penyempurnaan diagnostik galat · 1.4.14
+## Penyempurnaan diagnostik galat · 1.4.15
 
 - [x] Cocokkan model, bobot, tahun, lag 1–4, dan batas PACF dengan berkas Materi Bimbingan 3.
 - [x] Samakan rentang sumbu galat dan lag spasial agar kuadran serta kemiringan Moran terbaca jujur.

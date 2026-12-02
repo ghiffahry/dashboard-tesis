@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.4.15 - 2026-12-02
+
+- Memperluas ringkasan dan PACF per wilayah dari lag 1–4 menjadi lag 1–6 menggunakan residual fit dan metode Durbin-Levinson yang sama dengan sumber.
+- Menyederhanakan tabel Moran galat menjadi kolom p-value dan status “Nyata” atau “Tidak nyata”.
+
 ## 1.4.14 - 2026-12-02
 
 - Menambahkan tabel Moran galat per tahun yang mengikuti filter model dan bobot; klik tahun untuk memperbarui scatterplot.
