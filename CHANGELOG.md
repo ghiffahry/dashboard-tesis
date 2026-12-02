@@ -1,5 +1,16 @@
 # Catatan perubahan
 
+## 1.4.17 - 2026-12-02
+
+- Melengkapi dimensi Komputasi dengan delapan durasi pendugaan dari Gambar 16, rentang pengulangan M1 dan M2, status konvergensi, dan catatan parameter yang mencapai batas.
+- Menghapus jumlah iterasi yang belum didukung sumber; tabel menyatakan iterasi belum dilaporkan.
+- Menambahkan ringkasan perbandingan durasi antarmodel dan log-likelihood per amatan M4.
+
+
+## 1.4.16 - 2026-12-02
+
+- Menambahkan dimensi Komputasi di Analisis dengan grafik iterasi, filter model, dan status optimizer dari delapan fit tersimpan. Durasi tidak ditampilkan karena tidak direkam pada sumber.
+
 ## 1.4.15 - 2026-12-02
 
 - Memperluas ringkasan dan PACF per wilayah dari lag 1–4 menjadi lag 1–6 menggunakan residual fit dan metode Durbin-Levinson yang sama dengan sumber.
@@ -159,9 +170,3 @@ Rilis pertama Dashboard Tesis sebagai situs statis GitHub Pages.
 ### Catatan metodologis
 
 Hasil dashboard bersifat deskriptif dan asosiatif. Moran global dan LISA tidak mengukur pengaruh kausal. Ringkasan wilayah tidak sama dengan estimasi penduduk berbobot.
-
-
-
-
-
-
