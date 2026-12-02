@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.4.8 - 2026-12-02
+
+- Menambahkan pengenalan STMMLib di Beranda, meliputi rilis PyPI 0.2.8, keluarga model, efek area/waktu, metode estimasi, dependensi, dan tautan PyPI.
+- Menyesuaikan banner untuk desktop dan ponsel serta memperbarui versi aset.
+
 ## 1.4.7 - 2026-10-27
 
 - Menambahkan pratinjau PDF berbasis PDF.js langsung di halaman Draft pada ponsel.

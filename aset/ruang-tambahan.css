@@ -94,3 +94,26 @@ body main.draft-main.draft-clean-main{display:flex!important;flex-direction:colu
 
 /* Pratinjau PDF berbasis canvas untuk browser ponsel yang tidak mendukung PDF di iframe. */
 .pdf-canvas-preview{display:grid;gap:8px;padding:8px 0}.pdf-canvas-preview[hidden]{display:none}.pdf-canvas-preview>p{margin:0;color:var(--muted);font-size:12px}.pdf-page-surface{display:flex;justify-content:center;overflow:auto;max-width:100%;padding:8px;background:#e9eef3;border:1px solid var(--line);border-radius:8px;overscroll-behavior:contain}.pdf-page-surface canvas{display:block;max-width:none;height:auto;box-shadow:0 2px 12px #0f284733;background:#fff}.draft-viewer-full #draft-pdf-viewer[hidden]{display:none!important}@media(max-width:760px){.draft-viewer-full .pdf-page-surface{min-height:58dvh;align-items:flex-start;justify-content:flex-start;padding:8px}.pdf-canvas-preview{min-height:60dvh}}
+
+
+/* Pengenalan paket STMMLib di beranda */
+.stmmlib-banner{display:grid;grid-template-columns:minmax(250px,.92fr) minmax(0,1.65fr);gap:22px;margin:0 0 18px;padding:20px;border:1px solid var(--line);border-left:4px solid var(--brand);border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+.stmmlib-overview{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0}
+.stmmlib-heading{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.stmmlib-mark{display:grid;flex:0 0 48px;width:48px;height:48px;place-items:center;border:1px solid var(--line);border-radius:12px;background:var(--brand-soft);color:var(--brand-dark)}
+.stmmlib-mark svg{width:34px;height:34px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stmmlib-heading .eyebrow{margin:0 0 2px}.stmmlib-heading h2{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0;font-size:24px;letter-spacing:-.03em}.stmmlib-version{padding:3px 7px;border:1px solid var(--line);border-radius:999px;background:var(--blue-pale);color:var(--muted);font-size:10px;font-weight:750;letter-spacing:0;white-space:nowrap}
+.stmmlib-intro{max-width:440px;margin:0 0 14px;color:var(--muted);font-size:13px;line-height:1.55}
+.stmmlib-pypi{display:inline-flex;min-height:38px;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--brand-dark);font-size:12px;font-weight:750;text-decoration:none;transition:transform .16s ease,border-color .16s ease,background-color .16s ease}
+.stmmlib-pypi:hover{transform:translateY(-1px);border-color:var(--brand);background:var(--brand-soft)}
+.stmmlib-pypi svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stmmlib-specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-self:stretch;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--blue-pale)}
+.stmmlib-spec{display:flex;gap:10px;min-width:0;padding:16px 13px}
+.stmmlib-spec+.stmmlib-spec{border-left:1px solid var(--line)}
+.stmmlib-spec-icon{display:grid;flex:0 0 30px;width:30px;height:30px;place-items:center;border-radius:8px;background:var(--brand-soft);color:var(--brand-dark)}
+.stmmlib-spec-icon svg{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.stmmlib-spec h3{margin:2px 0 5px;font-size:13px;line-height:1.3}
+.stmmlib-spec p{margin:0;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:900px){.stmmlib-banner{grid-template-columns:1fr;gap:14px}.stmmlib-intro{max-width:720px}}
+@media(max-width:600px){.stmmlib-banner{gap:12px;margin-bottom:14px;padding:15px}.stmmlib-heading{gap:10px}.stmmlib-mark{flex-basis:42px;width:42px;height:42px}.stmmlib-mark svg{width:30px;height:30px}.stmmlib-heading h2{font-size:21px}.stmmlib-intro{font-size:12px}.stmmlib-specs{grid-template-columns:1fr}.stmmlib-spec{padding:11px 12px}.stmmlib-spec+.stmmlib-spec{border-top:1px solid var(--line);border-left:0}.stmmlib-spec h3{font-size:12px}.stmmlib-spec p{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.stmmlib-pypi{transition:none}}

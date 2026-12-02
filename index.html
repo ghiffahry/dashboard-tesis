@@ -102,7 +102,7 @@ body {
 </style>
 <link rel="stylesheet" href="aset/desain.css?v=dashboard-suite-20260929">
 <link rel="stylesheet" href="aset/polesan.css?v=dashboard-suite-20260929">
-<link rel="stylesheet" href="aset/ruang-tambahan.css?v=control-audit-20261027">
+<link rel="stylesheet" href="aset/ruang-tambahan.css?v=stmmlib-home-20261202">
 </head>
 <body>
 <div id="shell"></div>
@@ -115,6 +115,34 @@ body {
     </div>
   </div>
   <p class="dash-sub" id="home-deskripsi">Pola wilayah, perubahan waktu, dan asosiasi spasial dari 154 kabupaten/kota.</p>
+  <section class="stmmlib-banner" aria-labelledby="stmmlib-title">
+    <div class="stmmlib-overview">
+      <div class="stmmlib-heading">
+        <span class="stmmlib-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M12 13.5 24 8l12 5.5v13c0 7.4-5.1 11.8-12 15-6.9-3.2-12-7.6-12-15v-13Z"/><circle cx="24" cy="19" r="3.2"/><circle cx="16.5" cy="29" r="2.4"/><circle cx="31.5" cy="29" r="2.4"/><path d="m22 21.5-4 5.3m8-5.3 4 5.3M19 30h10"/></svg>
+        </span>
+        <div><p class="eyebrow">PERANGKAT LUNAK PENELITIAN</p><h2 id="stmmlib-title">STMMLib <span class="stmmlib-version">PyPI 0.2.8</span></h2></div>
+      </div>
+      <p class="stmmlib-intro">STMMLib adalah pustaka Python untuk membangun dan membandingkan model campuran spatio-temporal pada data panel wilayah. Pustaka ini disusun untuk mendukung penelitian tesis ini dan dapat digunakan pada data area-level lain.</p>
+      <a class="stmmlib-pypi" href="https://pypi.org/project/stmmlib/" target="_blank" rel="noopener noreferrer" aria-label="Buka STMMLib di PyPI">
+        <span>Lihat paket di PyPI</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M6 5h9v9"/></svg>
+      </a>
+    </div>
+    <div class="stmmlib-specs" aria-label="Fitur dan spesifikasi STMMLib">
+      <article class="stmmlib-spec">
+        <span class="stmmlib-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 6.5h16M4 12h16M4 17.5h16"/><circle cx="8" cy="6.5" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="10" cy="17.5" r="2"/></svg></span>
+        <div><h3>Efek area dan waktu</h3><p>Empat model tesis membandingkan efek area IID/SAR dan efek waktu IID/AR(1). Pustaka menyediakan 14 struktur model.</p></div>
+      </article>
+      <article class="stmmlib-spec">
+        <span class="stmmlib-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-7"/><circle cx="7" cy="15" r="1"/><circle cx="11" cy="11" r="1"/><circle cx="14" cy="13" r="1"/><circle cx="19" cy="6" r="1"/></svg></span>
+        <div><h3>Gaussian dan Beta</h3><p>Gaussian memakai ML atau REML; Beta memakai ML dengan pendekatan Laplace.</p></div>
+      </article>
+      <article class="stmmlib-spec">
+        <span class="stmmlib-spec-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4"/><path d="M4 6h4m8 0h4"/></svg></span>
+        <div><h3>Spesifikasi paket</h3><p>Python ≥3.10 · NumPy · SciPy · pandas. GPU opsional memakai PyTorch.</p></div>
+      </article>
+    </div>
+  </section>
   <div class="dash-grid">
     <section class="kartu span-8" aria-labelledby="judul-grafik">
       <h2 id="judul-grafik">Tren indikator terpilih</h2>

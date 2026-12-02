@@ -1,6 +1,6 @@
 # Dashboard Tesis
 
-Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.7**.
+Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.8**.
 
 ## Pratinjau lokal
 
@@ -8,7 +8,7 @@ Jalankan `python alat/serve.py`, lalu buka `http://localhost:8000`. Untuk memban
 
 ## Halaman
 
-- **Beranda:** KPI, rerata dan median tahunan, histogram, boxplot, peringkat, dan perpindahan kuartil.
+- **Beranda:** ringkasan data dan visualisasi eksploratif, pengenalan pustaka penelitian STMMLib, tren, distribusi, peringkat, dan perpindahan kuartil.
 - **Peta:** choropleth indikator dan tahun, ringkasan sebaran, tooltip wilayah, serta filter kuartil dan LISA.
 - **Analisis:** Moran global kemiskinan, scatterplot Moran, LISA, tren tahunan, sensitivitas bobot, dan perubahan wilayah.
 - **Metode:** Model Campuran Beta Spatio-Temporal, dengan M1–M4 sesuai naskah dan alias M5 untuk M4 pada kode stmmlib. Delapan fit, komponen ragam, 16 koefisien, sensitivitas bobot, logLik/AIC/BIC/cAIC, rumus Moran/LISA, kamus data, dan jaringan tetangga. Moran/LISA eksploratif dipisahkan dari hasil model.
