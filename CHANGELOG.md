@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.4.13 - 2026-12-02
+
+- Membuat plot diagnostik Moran dan PACF mengikuti lebar layar ponsel tanpa potong horizontal.
+- Menjaga label sumbu dan kontrol PACF tetap terbaca pada card sempit.
+
 ## 1.4.12 - 2026-12-02
 
 - Menyelaraskan diagnostik Moran galat dan PACF waktu dengan referensi Materi Bimbingan 3.

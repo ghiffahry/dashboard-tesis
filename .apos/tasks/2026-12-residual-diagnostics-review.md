@@ -1,7 +1,7 @@
 # Penyempurnaan diagnostik galat spasial-temporal
 
 - ID: 2026-12-residual-diagnostics-review
-- Status: Review
+- Status: In Progress
 - Owner: Codex
 - Prioritas: Tinggi
 - Tujuan: menyajikan scatterplot galat spasial dan PACF galat waktu dari Materi Bimbingan 3 dengan skala, filter, serta ringkasan yang dapat ditafsirkan.
@@ -24,3 +24,8 @@
 ## Hasil
 - Implementasi dan build produksi lokal berhasil.
 - Pemeriksaan visual browser desktop/ponsel belum dapat dilakukan karena browser otomatis tidak dapat tersambung ke server lokal.
+
+## Tindak lanjut ponsel
+- Plot PACF sebelumnya terpotong pada lebar 390 px karena lebar minimum SVG 600 px.
+- SVG kini mengukur lebar card saat tampil dan menggambar ulang saat orientasi/viewport berubah.
+- Menunggu verifikasi browser setelah deploy.
