@@ -16,3 +16,8 @@ Untuk setiap model dan lag 1-4, dashboard hanya menyimpan median, kuartil pertam
 
 Skrip agregasi_diagnostik_galat.py membaca berkas sumber lokal Materi Bimbingan 3 dan menulis data/diagnostik-galat.json. Berkas CSV sumber tidak disertakan pada situs publik.
 
+
+
+## Kontrol dan pembacaan grafik
+
+Scatterplot memakai rentang simetris yang sama untuk sumbu galat dan lag spasial. Model, bobot, dan tahun mengganti seri yang digambar. Titik berfokus atau disentuh menampilkan jumlah wilayah dalam sel agregat. PACF menyediakan pilihan model dan bobot; bobot nonaktif untuk M1/M2 karena efek area IID. Jumlah wilayah di luar batas ditampilkan per lag bersama median dan rentang kuartil. Tema grafik mengikuti warna biru dashboard dan berubah mengikuti mode terang/gelap.

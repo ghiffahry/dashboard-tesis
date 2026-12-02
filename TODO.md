@@ -98,3 +98,13 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 
 
 
+
+
+## Audit dan penyempurnaan diagnostik galat · 1.4.12
+
+- [x] Cocokkan model, bobot, tahun, lag 1–4, dan batas PACF dengan berkas Materi Bimbingan 3.
+- [x] Samakan rentang sumbu galat dan lag spasial agar kuadran serta kemiringan Moran terbaca jujur.
+- [x] Tampilkan pilihan bobot secara eksplisit pada PACF; nonaktifkan saat model memakai area IID.
+- [x] Tampilkan median, rentang kuartil, dan jumlah wilayah di luar batas acuan tanpa mengandalkan tooltip.
+- [x] Ikuti warna biru dashboard dan status tema terang/gelap.
+- [ ] Pemeriksaan visual browser pada desktop dan ponsel setelah server lokal dapat diakses browser.

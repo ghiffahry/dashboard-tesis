@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## 1.4.12 - 2026-12-02
+
+- Menyelaraskan diagnostik Moran galat dan PACF waktu dengan referensi Materi Bimbingan 3.
+- Menyamakan skala scatterplot, menampilkan pilihan bobot PACF, dan memperjelas hitungan di luar batas.
+- Menjaga warna grafik sesuai tema biru dashboard pada mode terang dan gelap.
+
+
 ## 1.4.11 - 2026-12-02
 
 - Mengoptimalkan poster A0 untuk pembacaan layar dan ponsel, dengan dimensi halaman tetap.
