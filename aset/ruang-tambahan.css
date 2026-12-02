@@ -131,7 +131,7 @@ body main.draft-main.draft-clean-main{display:flex!important;flex-direction:colu
 @media(max-width:700px){.residual-card{overflow-x:hidden}.residual-plot{width:100%;min-width:0;max-width:100%}.pacf-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.residual-controls label{align-content:start}}
 
 /* Diagnostik residual: kontrol sejajar, tabel Moran, dan PACF tiap wilayah. */
-.residual-controls{align-items:flex-start}
+.residual-controls{align-items:flex-start;flex:0 0 auto}
 .residual-controls label{align-content:start}
 .residual-table-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .residual-table-section .card-heading{align-items:center;justify-content:space-between;margin-bottom:10px}

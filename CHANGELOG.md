@@ -5,6 +5,7 @@
 - Menambahkan tabel Moran galat per tahun yang mengikuti filter model dan bobot; klik tahun untuk memperbarui scatterplot.
 - Menambahkan grafik dan tabel PACF tiap kabupaten/kota dengan filter wilayah, model, dan bobot.
 - Mempertahankan kartu ringkasan PACF antarwilayah dan merapikan posisi label kontrol.
+- Menjaga dua kontrol model dan bobot sejajar pada lebar desktop menengah.
 
 
 ## 1.4.13 - 2026-12-02
