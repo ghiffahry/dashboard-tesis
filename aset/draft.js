@@ -7,7 +7,8 @@ renderFooter(document.getElementById("info-build"), { sumber: SUMBER_DATA });
 const documents = {
   seminar: { title: "Naskah Seminar Hasil", kind: "Seminar Hasil · 11 halaman", description: "Naskah seminar hasil penelitian Ghardapaty Ghaly Ghiffary.", src: "dokumen/draft-seminar-hasil.pdf", pages: 11 },
   jurnal: { title: "Artikel Jurnal", kind: "Publikasi ilmiah · 12 halaman", description: "Naskah artikel publikasi ilmiah tentang estimasi kemiskinan kabupaten/kota.", src: "dokumen/artikel-jurnal.pdf", pages: 12 },
-  tesis: { title: "Draf Tesis", kind: "Naskah tesis · draf untuk persiapan sidang", description: "Draf tesis yang digunakan untuk menyiapkan sidang. Dokumen ini belum merupakan versi final.", src: "dokumen/draf-tesis.pdf", pages: 73 }
+  tesis: { title: "Draf Tesis", kind: "Naskah tesis · draf untuk persiapan sidang", description: "Draf tesis yang digunakan untuk menyiapkan sidang. Dokumen ini belum merupakan versi final.", src: "dokumen/draf-tesis.pdf", pages: 73 },
+  poster: { title: "Poster Ilmiah", kind: "Poster Seminar Hasil · 1 halaman · A0", description: "Poster ilmiah untuk menyajikan ringkasan penelitian secara visual.", src: "dokumen/poster-ilmiah.pdf", pages: 1 }
 };
 const select=document.getElementById("draft-document"), title=document.getElementById("draft-title"), kind=document.getElementById("draft-kind"), description=document.getElementById("draft-description"), download=document.getElementById("draft-download"), frame=document.getElementById("draft-pdf-viewer"), pageSelect=document.getElementById("pdf-page"), zoomSelect=document.getElementById("pdf-zoom"), preview=document.getElementById("pdf-canvas-preview"), previewStatus=document.getElementById("pdf-preview-status"), canvas=document.getElementById("pdf-page-canvas"), isNarrow=window.matchMedia("(max-width: 760px)"), pdfJsVersion="5.4.624", pdfJsBase="https://cdn.jsdelivr.net/npm/pdfjs-dist@"+pdfJsVersion+"/build/";
 let current=documents.seminar,pdfDocument=null,renderTask=null,resizeObserver=null,loadToken=0,pdfjsPromise=null;
@@ -26,3 +27,4 @@ document.getElementById("pdf-prev").addEventListener("click",()=>{pageSelect.val
 document.getElementById("pdf-next").addEventListener("click",()=>{pageSelect.value=String(Math.min(pdfDocument?.numPages||current.pages,Number(pageSelect.value)+1));navigate();});
 document.getElementById("pdf-fullscreen").addEventListener("click",async()=>{try{const target=document.querySelector(".draft-viewer-full");if(document.fullscreenElement)await document.exitFullscreen();else await target.requestFullscreen();}catch{document.querySelector(".draft-viewer-note").textContent="Mode layar penuh tidak tersedia pada browser ini. Gunakan Unduh PDF untuk menyimpan berkas.";}});
 chooseDocument();isNarrow.addEventListener("change",()=>{if(isNarrow.matches)loadMobile();else{loadToken++;preview.hidden=true;frame.hidden=false;resizeObserver?.disconnect();navigate();}});
+

@@ -1,5 +1,8 @@
 # Catatan perubahan
 
+## 1.4.10 - 2026-12-02
+
+- Menambahkan poster ilmiah sebagai pilihan keempat pada pembaca PDF Draft.
 ## 1.4.9 - 2026-12-02
 
 - Menambahkan diagnostik Moran galat model dan ringkasan PACF galat waktu pada Analisis, mengikuti istilah model M1-M4 pada naskah.
@@ -128,6 +131,7 @@ Rilis pertama Dashboard Tesis sebagai situs statis GitHub Pages.
 ### Catatan metodologis
 
 Hasil dashboard bersifat deskriptif dan asosiatif. Moran global dan LISA tidak mengukur pengaruh kausal. Ringkasan wilayah tidak sama dengan estimasi penduduk berbobot.
+
 
 
 

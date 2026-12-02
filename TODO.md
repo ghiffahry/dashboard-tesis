@@ -39,7 +39,7 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 
 ## Dokumen Draft
 
-- [x] Sediakan satu pembaca PDF responsif dengan menu untuk Seminar Hasil, artikel jurnal, dan draf tesis.
+- [x] Sediakan satu pembaca PDF responsif dengan menu untuk Seminar Hasil, artikel jurnal, draf tesis, dan poster ilmiah.
 
 ## Ponsel, aksesibilitas, dan rilis
 
@@ -94,6 +94,7 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Sisakan area aman untuk navigasi bawah dan home indicator iPhone.
 - [x] Cegah kontrol zoom menutupi panel filter peta.
 - [x] Atur tinggi pembaca PDF agar tidak tertutup navigasi bawah.
+
 
 
 

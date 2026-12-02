@@ -20,7 +20,7 @@ def main():
         shutil.copy2(source, out / name)
     shutil.copytree(ROOT / "aset", out / "aset")
     (out / "dokumen").mkdir()
-    for name in ("draft-seminar-hasil.pdf", "artikel-jurnal.pdf", "draf-tesis.pdf"):
+    for name in ("draft-seminar-hasil.pdf", "artikel-jurnal.pdf", "draf-tesis.pdf", "poster-ilmiah.pdf"):
         source = ROOT / "dokumen" / name
         if not source.is_file(): raise SystemExit(f"Dokumen wajib tidak ada: {name}")
         shutil.copy2(source, out / "dokumen" / name)
@@ -56,6 +56,7 @@ def main():
         sw_path.write_text(sw_text, encoding="utf-8")
     print(f"Artifact siap: {out} ({sum(1 for x in out.rglob('*') if x.is_file())} files, {info['versi']})")
 if __name__ == "__main__": main()
+
 
 
 
