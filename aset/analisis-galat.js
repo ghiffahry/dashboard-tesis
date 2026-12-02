@@ -23,7 +23,7 @@ try {
   const limx=Math.max(2,...s.cells.map(c=>Math.abs(c[0]))),limy=Math.max(2,...s.cells.map(c=>Math.abs(c[1]))),a=axes(svg,800,430,-limx,limx,-limy,limy,"Galat spasial baku (e)","Lag spasial (We)"),maxn=Math.max(1,...s.cells.map(c=>c[2]));
   s.cells.forEach(c=>{const circle=node("circle",{cx:a.X(c[0]),cy:a.Y(c[1]),r:Math.min(13,4+Math.sqrt(c[2])*2),fill:c[0]*c[1]>=0?"#1c5e91":"#c0524b",opacity:.76,stroke:"#fff","stroke-width":1});circle.append(node("title",{},"Sel 0,5 SD; galat "+fmt(c[0],2)+" SD, lag "+fmt(c[1],2)+" SD; jumlah wilayah "+c[2]));svg.append(circle);});
   const slope=s.I;svg.append(node("line",{x1:a.X(-limx),y1:a.Y(Math.max(-limy,Math.min(limy,-limx*slope))),x2:a.X(limx),y2:a.Y(Math.max(-limy,Math.min(limy,limx*slope))),stroke:"#bd544b","stroke-width":2,"stroke-dasharray":"7 6"}));
-  meta.innerHTML="<span><b>Moran I</b> "+fmt(s.I,4)+"</span><span><b>p permutasi mentah</b> "+fmt(s.p,3)+"</span><span><b>Wilayah</b> "+s.n+"</span><span><b>Tahun</b> "+yr+"</span>";
+  meta.innerHTML="<span><b>Moran I</b> "+fmt(s.I,4)+"</span><span><b>p permutasi mentah</b> "+fmt(s.p,4)+"</span><span><b>Wilayah</b> "+s.n+"</span><span><b>Tahun</b> "+yr+"</span>";
   $("resid-note").textContent="Titik merangkum sel galat dan lag berukuran 0,5 SD; ukuran titik menunjukkan jumlah wilayah. Garis putus-putus menunjukkan kemiringan Moran I. p-value belum dikoreksi untuk pengujian berganda.";
  }
  function pacf(){
@@ -37,4 +37,5 @@ try {
  }
  sm.addEventListener("change",scatter);sw.addEventListener("change",()=>{scatter();pacf();});pm.addEventListener("change",pacf);yg?.addEventListener("change",scatter);scatter();pacf();
 } catch(err){["resid-meta","pacf-meta"].forEach(id=>{const el=$(id);if(el)el.textContent=err.message;});}
+
 
