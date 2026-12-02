@@ -107,4 +107,4 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Tampilkan pilihan bobot secara eksplisit pada PACF; nonaktifkan saat model memakai area IID.
 - [x] Tampilkan median, rentang kuartil, dan jumlah wilayah di luar batas acuan tanpa mengandalkan tooltip.
 - [x] Ikuti warna biru dashboard dan status tema terang/gelap.
-- [ ] Periksa ulang plot diagnostik pada ponsel setelah penyesuaian ukuran SVG responsif.
+- [x] Periksa ulang plot diagnostik pada ponsel setelah penyesuaian ukuran SVG responsif; pada viewport 390 px tidak ada overflow horizontal.
