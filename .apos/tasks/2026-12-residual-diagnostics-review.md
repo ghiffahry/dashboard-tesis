@@ -1,35 +1,28 @@
-# Penyempurnaan diagnostik galat spasial-temporal
+# Diagnostik galat spasial dan temporal
 
 - ID: 2026-12-residual-diagnostics-review
-- Status: In Progress
-- Owner: Codex
+- Status: Completed
 - Prioritas: Tinggi
-- Tujuan: menyajikan scatterplot dan tabel Moran galat per tahun, ringkasan PACF antarwilayah, serta PACF per wilayah dengan filter yang konsisten.
+- Tujuan: menampilkan scatterplot dan tabel Moran galat, ringkasan PACF antarwilayah, serta PACF individual yang dapat difilter.
 
 ## Kriteria selesai
-- Pilihan model, bobot, tahun, dan lag sesuai struktur berkas referensi.
-- Sumbu scatter Moran memakai skala baku yang sama.
-- Model dan bobot yang memengaruhi PACF terlihat pada panel yang sama.
-- Median, rentang kuartil, batas acuan, serta jumlah wilayah di luar batas terbaca tanpa hover.
-- Warna mengikuti sistem biru dashboard untuk tema terang dan gelap.
-- Grafik dan kontrol dapat dipakai pada layar ponsel.
-- Tabel Moran menampilkan statistik, p mentah, status p < 0,05, dan jumlah wilayah untuk setiap tahun; pemilihan tahun memperbarui scatterplot.
-- PACF individual dapat difilter menurut kabupaten/kota, model, dan bobot; kontrol sejajar dan terbaca di desktop/ponsel.
+- Pilihan model, bobot, tahun, lag, dan batas PACF sesuai data Materi Bimbingan 3.
+- Scatter Moran memakai skala baku yang sama pada kedua sumbu.
+- Tabel Moran galat menampilkan statistik, p mentah, status p < 0,05, dan jumlah wilayah per tahun; pemilihan tahun memperbarui scatterplot.
+- Ringkasan PACF menampilkan median, rentang kuartil, batas acuan, serta jumlah wilayah di luar batas.
+- PACF individual dapat difilter menurut wilayah, model, dan bobot. Bobot nonaktif untuk M1 dan M2 yang memakai area IID.
+- Kontrol sejajar pada desktop dan mudah digunakan di ponsel.
 
 ## Pemeriksaan sumber
-- pacf_per_daerah.csv: 1.232 baris, 8 fit, 154 wilayah per fit, lag 1–4.
-- galat_sebar.csv: 40.656 baris, 8 fit, 3 bobot, 11 tahun, 154 wilayah per kombinasi.
-- Batas PACF adalah 1,96/akar(11), sebagai acuan deskriptif.
-- Label fit M5 pada sumber dipetakan menjadi M4 sesuai tesis.
-- Artefak publik memakai jumlah per sel 0,5 SD, bukan rekaman individual.
+- pacf_per_daerah.csv memuat 1.232 baris: 8 fit, 154 wilayah per fit, lag 1–4.
+- galat_sebar.csv memuat 40.656 baris: 8 fit, 3 bobot, 11 tahun, dan 154 wilayah per kombinasi.
+- Batas PACF ±1,96/√11 adalah acuan deskriptif, bukan uji inferensial per wilayah.
+- Label fit M5 pada sumber dipetakan ke M4 sesuai penamaan tesis.
+- Scatter Moran galat tetap agregat dalam sel 0,5 SD; PACF menerbitkan nilai per wilayah sesuai kebutuhan filter.
 
-## Hasil
-- Implementasi dan build produksi lokal berhasil.
-- Deploy commit 619a6fd selesai sukses.
-- Pemeriksaan live pada 1440 px (desktop) dan 390 px (ponsel) lulus; grafik dan kontrol muat di card tanpa overflow horizontal.
-
-## Verifikasi deploy
-- GitHub Actions untuk commit 619a6fd selesai sukses.
-- Pada viewport ponsel 390 px, dokumen tidak meluap horizontal; card PACF dan SVG sama-sama muat di lebar card, termasuk kontrol lag.
-- Pada desktop 1440 px, scatter dan PACF memakai lebar card tanpa overflow.
-- Pilihan model/bobot serta hitungan di luar batas PACF telah diperiksa pada data rujukan.
+## Hasil dan verifikasi
+- GitHub Actions #32 dan #33 untuk commit e654ec6 dan 5712498 sukses.
+- node --check aset/analisis-galat.js lulus dan 13 pemeriksaan Node lulus.
+- Tabel Moran menampilkan 11 tahun; memilih tahun 2015 memperbarui tahun aktif dan scatterplot.
+- Filter Kota Medan, M3, Queen menampilkan PACF empat lag. Pada M1, bobot nonaktif dan area IID dijelaskan.
+- Pada desktop 1440 px, kontrol model dan bobot sejajar. Pada ponsel 390 px, lebar dokumen 375 px tanpa overflow horizontal.
