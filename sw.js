@@ -6,7 +6,7 @@
  * Nama cache menyertakan versi build; activate menghapus cache versi lama.
  */
 
-const VERSI_BAWAAN = "site-c063d3e2ed49";
+const VERSI_BAWAAN = "site-c026d77724bd";
 
 /**
  * Aset inti: wajib tersedia saat install. Kegagalan addAll dicatat dan
@@ -26,6 +26,7 @@ const ASET_INTIS = [
   "aset/analisis.js",
   "aset/beranda-visual.js",
   "aset/analisis-visual.js",
+  "aset/analisis-galat.js",
   "aset/metode-visual.js",
   "aset/model-beta.js",
   "aset/draft.js",
@@ -62,6 +63,7 @@ const ASET_DATA_PER_HALAMAN = {
     "data/moran.json",
     "data/indikator.json",
     "data/scatter-moran.json",
+    "data/diagnostik-galat.json",
   ],
   "metode.html": ["data/indikator.json", "data/nilai-wilayah-tahunan.json", "data/tetangga.json"],
   "draft.html": [],
@@ -153,5 +155,6 @@ self.addEventListener("fetch", (event) => {
     event.respondWith(cacheFirst(event.request));
   }
 });
+
 
 

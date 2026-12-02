@@ -1,5 +1,10 @@
 # Catatan perubahan
 
+## 1.4.9 - 2026-12-02
+
+- Menambahkan diagnostik Moran galat model dan ringkasan PACF galat waktu pada Analisis, mengikuti istilah model M1-M4 pada naskah.
+- Merangkum galat spasial sebagai sel 0,5 SD dan PACF sebagai median, rentang kuartil, serta hitungan di luar batas sebelum publikasi.
+- Menambahkan pembaca PDF tunggal dengan pilihan naskah Seminar Hasil, artikel jurnal, dan draf tesis.
 ## 1.4.8 - 2026-12-02
 
 - Menambahkan pengenalan STMMLib di Beranda, meliputi rilis PyPI 0.2.8, keluarga model, efek area/waktu, metode estimasi, dependensi, dan tautan PyPI.
@@ -123,4 +128,7 @@ Rilis pertama Dashboard Tesis sebagai situs statis GitHub Pages.
 ### Catatan metodologis
 
 Hasil dashboard bersifat deskriptif dan asosiatif. Moran global dan LISA tidak mengukur pengaruh kausal. Ringkasan wilayah tidak sama dengan estimasi penduduk berbobot.
+
+
+
 

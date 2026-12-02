@@ -1,6 +1,6 @@
 # Dashboard Tesis
 
-Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.8**.
+Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.9**.
 
 ## Pratinjau lokal
 
@@ -10,9 +10,10 @@ Jalankan `python alat/serve.py`, lalu buka `http://localhost:8000`. Untuk memban
 
 - **Beranda:** ringkasan data dan visualisasi eksploratif, pengenalan pustaka penelitian STMMLib, tren, distribusi, peringkat, dan perpindahan kuartil.
 - **Peta:** choropleth indikator dan tahun, ringkasan sebaran, tooltip wilayah, serta filter kuartil dan LISA.
-- **Analisis:** Moran global kemiskinan, scatterplot Moran, LISA, tren tahunan, sensitivitas bobot, dan perubahan wilayah.
+- **Analisis:** Moran global kemiskinan, scatterplot Moran, diagnostik Moran galat model, ringkasan PACF galat temporal, LISA, tren tahunan, sensitivitas bobot, dan perubahan wilayah.
+- **Draft:** pembaca PDF tunggal untuk naskah Seminar Hasil, artikel jurnal, dan draf tesis.
 - **Metode:** Model Campuran Beta Spatio-Temporal, dengan M1–M4 sesuai naskah dan alias M5 untuk M4 pada kode stmmlib. Delapan fit, komponen ragam, 16 koefisien, sensitivitas bobot, logLik/AIC/BIC/cAIC, rumus Moran/LISA, kamus data, dan jaringan tetangga. Moran/LISA eksploratif dipisahkan dari hasil model.
-- **Draft:** Naskah Seminar Hasil PDF dengan pembaca 11 halaman, navigasi, unduh, zoom, dan layar penuh.
+
 
 Halaman dirancang responsif untuk desktop dan ponsel. Pilihan indikator/tahun dibawa dalam URL jika relevan.
 
@@ -29,4 +30,7 @@ Tabel angka pada draft dan presentasi dipakai untuk hasil model. Narasi hasil ha
 Rerata kabupaten/kota memberi bobot yang sama untuk setiap wilayah, bukan bobot penduduk. Moran dan LISA mengukur asosiasi spasial, bukan sebab-akibat. Perpindahan kuadran LISA bersifat deskriptif dan tidak membuktikan persistensi klaster. Moran global memakai nilai p mentah; koreksi FDR diterapkan pada pengujian LISA per indikator dan tahun. Definisi operasional indikator hanya ditampilkan jika tersedia dalam metadata.
 
 Data runtime berada di repository dan dipakai untuk situs statis. Berkas sumber tesis pribadi tidak disertakan.
+
+
+
 

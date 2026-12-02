@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent
 PAGES = ("index.html", "peta.html", "analisis.html", "metode.html", "draft.html", "sw.js")
 DATA = ("build-info.json", "indikator.json", "moran.json", "nilai-wilayah-tahunan.json",
-        "peringkat.json", "sebaran.json", "seri-tahunan.json", "sumatera.geojson", "sumatera.geojson.gz", "scatter-moran.json", "tetangga.json")
+        "peringkat.json", "sebaran.json", "seri-tahunan.json", "sumatera.geojson", "sumatera.geojson.gz", "scatter-moran.json", "tetangga.json", "diagnostik-galat.json")
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="_site")
@@ -20,7 +20,10 @@ def main():
         shutil.copy2(source, out / name)
     shutil.copytree(ROOT / "aset", out / "aset")
     (out / "dokumen").mkdir()
-    shutil.copy2(ROOT / "dokumen" / "draft-seminar-hasil.pdf", out / "dokumen" / "draft-seminar-hasil.pdf")
+    for name in ("draft-seminar-hasil.pdf", "artikel-jurnal.pdf", "draf-tesis.pdf"):
+        source = ROOT / "dokumen" / name
+        if not source.is_file(): raise SystemExit(f"Dokumen wajib tidak ada: {name}")
+        shutil.copy2(source, out / "dokumen" / name)
     shutil.copy2(ROOT / "dokumen" / "README.md", out / "dokumen" / "README.md")
     (out / "data").mkdir()
     for name in DATA:
@@ -53,6 +56,8 @@ def main():
         sw_path.write_text(sw_text, encoding="utf-8")
     print(f"Artifact siap: {out} ({sum(1 for x in out.rglob('*') if x.is_file())} files, {info['versi']})")
 if __name__ == "__main__": main()
+
+
 
 
 

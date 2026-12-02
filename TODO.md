@@ -26,6 +26,8 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Scatterplot Moran dapat dipilih menurut tahun dan bobot spasial, dengan detail wilayah saat titik dipilih.
 - [ ] Tambahkan tabel hasil uji yang menampilkan statistik, p-value, jumlah permutasi, bobot, dan status FDR dalam satu format konsisten.
 - [x] Tambahkan sensitivitas Moran terhadap bobot Queen dan jarak sebagai perbandingan deskriptif yang jelas.
+- [x] Tambahkan scatterplot Moran galat model dalam sel agregat, dengan pilihan tahun, struktur model, dan bobot.
+- [x] Tambahkan ringkasan PACF galat temporal berupa median, rentang kuartil, dan hitungan di luar batas acuan per lag.
 - [x] Tambahkan transisi kuadran LISA antarperiode hanya jika data dan definisi inferensinya mendukung.
 
 ## Metode dan data
@@ -34,6 +36,10 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Tambahkan diagram alur dari sumber data, pemeriksaan, pengolahan, bobot spasial, sampai keluaran.
 - [ ] Lengkapi kamus indikator dengan definisi operasional, satuan, arah makna, sumber, dan ketersediaan tahun.
 - [x] Tambahkan panel interaktif untuk membandingkan definisi Queen, jarak, serta konsekuensi wilayah tidak terhubung.
+
+## Dokumen Draft
+
+- [x] Sediakan satu pembaca PDF responsif dengan menu untuk Seminar Hasil, artikel jurnal, dan draf tesis.
 
 ## Ponsel, aksesibilitas, dan rilis
 
@@ -88,3 +94,6 @@ Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berja
 - [x] Sisakan area aman untuk navigasi bawah dan home indicator iPhone.
 - [x] Cegah kontrol zoom menutupi panel filter peta.
 - [x] Atur tinggi pembaca PDF agar tidak tertutup navigasi bawah.
+
+
+

@@ -4,150 +4,25 @@ import { renderFooter, SUMBER_DATA } from "./umum.js";
 renderShell("draft");
 renderFooter(document.getElementById("info-build"), { sumber: SUMBER_DATA });
 
-const src = "dokumen/draft-seminar-hasil.pdf";
-const frame = document.getElementById("draft-pdf-viewer");
-const pageSelect = document.getElementById("pdf-page");
-const zoomSelect = document.getElementById("pdf-zoom");
-const preview = document.getElementById("pdf-canvas-preview");
-const previewStatus = document.getElementById("pdf-preview-status");
-const canvas = document.getElementById("pdf-page-canvas");
-const totalFallback = 11;
-const isNarrow = window.matchMedia("(max-width: 760px)");
-const pdfJsVersion = "5.4.624";
-const pdfJsBase = `https://cdn.jsdelivr.net/npm/pdfjs-dist@${pdfJsVersion}/build/`;
-let pdfDocument = null;
-let renderTask = null;
-let resizeObserver = null;
+const documents = {
+  seminar: { title: "Naskah Seminar Hasil", kind: "Seminar Hasil · 11 halaman", description: "Naskah seminar hasil penelitian Ghardapaty Ghaly Ghiffary.", src: "dokumen/draft-seminar-hasil.pdf", pages: 11 },
+  jurnal: { title: "Artikel Jurnal", kind: "Publikasi ilmiah · 12 halaman", description: "Naskah artikel publikasi ilmiah tentang estimasi kemiskinan kabupaten/kota.", src: "dokumen/artikel-jurnal.pdf", pages: 12 },
+  tesis: { title: "Draf Tesis", kind: "Naskah tesis · draf untuk persiapan sidang", description: "Draf tesis yang digunakan untuk menyiapkan sidang. Dokumen ini belum merupakan versi final.", src: "dokumen/draf-tesis.pdf", pages: 73 }
+};
+const select=document.getElementById("draft-document"), title=document.getElementById("draft-title"), kind=document.getElementById("draft-kind"), description=document.getElementById("draft-description"), download=document.getElementById("draft-download"), frame=document.getElementById("draft-pdf-viewer"), pageSelect=document.getElementById("pdf-page"), zoomSelect=document.getElementById("pdf-zoom"), preview=document.getElementById("pdf-canvas-preview"), previewStatus=document.getElementById("pdf-preview-status"), canvas=document.getElementById("pdf-page-canvas"), isNarrow=window.matchMedia("(max-width: 760px)"), pdfJsVersion="5.4.624", pdfJsBase="https://cdn.jsdelivr.net/npm/pdfjs-dist@"+pdfJsVersion+"/build/";
+let current=documents.seminar,pdfDocument=null,renderTask=null,resizeObserver=null,loadToken=0,pdfjsPromise=null;
 
-for (let i = 1; i <= totalFallback; i++) {
-  const option = document.createElement("option");
-  option.value = String(i);
-  option.textContent = String(i);
-  pageSelect.append(option);
-}
-
-function setPageButtons(total = pdfDocument?.numPages || totalFallback) {
-  document.getElementById("pdf-prev").disabled = Number(pageSelect.value) <= 1;
-  document.getElementById("pdf-next").disabled = Number(pageSelect.value) >= total;
-  const count = document.querySelector(".draft-page-controls label[for='pdf-page'] span");
-  if (count) count.textContent = ` dari ${total}`;
-}
-
-function fitScale(page, width) {
-  const base = page.getViewport({ scale: 1 });
-  const selected = zoomSelect.value;
-  if (selected !== "page-fit") return Number(selected) / 100;
-  return Math.max(0.45, Math.min(1.5, (width - 24) / base.width));
-}
-
-async function renderPreviewPage() {
-  if (!pdfDocument || !isNarrow.matches) return;
-  const pdfPage = await pdfDocument.getPage(Number(pageSelect.value));
-  const surface = canvas.parentElement;
-  const availableWidth = surface.clientWidth || preview.clientWidth || window.innerWidth;
-  const scale = fitScale(pdfPage, availableWidth);
-  const viewport = pdfPage.getViewport({ scale });
-  const outputScale = Math.min(window.devicePixelRatio || 1, 2);
-  if (renderTask) {
-    renderTask.cancel();
-    renderTask = null;
-  }
-  canvas.width = Math.ceil(viewport.width * outputScale);
-  canvas.height = Math.ceil(viewport.height * outputScale);
-  canvas.style.width = `${Math.ceil(viewport.width)}px`;
-  canvas.style.height = `${Math.ceil(viewport.height)}px`;
-  canvas.setAttribute("aria-label", `Halaman ${pageSelect.value} dari ${pdfDocument.numPages} naskah Seminar Hasil`);
-  const context = canvas.getContext("2d", { alpha: false });
-  context.setTransform(outputScale, 0, 0, outputScale, 0, 0);
-  renderTask = pdfPage.render({ canvasContext: context, viewport });
-  try {
-    await renderTask.promise;
-    previewStatus.textContent = `Halaman ${pageSelect.value} dari ${pdfDocument.numPages}`;
-  } catch (error) {
-    if (error?.name !== "RenderingCancelledException") throw error;
-  } finally {
-    renderTask = null;
-  }
-  setPageButtons(pdfDocument.numPages);
-}
-
-function navigate() {
-  const page = Number(pageSelect.value || 1);
-  if (pdfDocument && isNarrow.matches) {
-    renderPreviewPage().catch(showPreviewFallback);
-  } else {
-    frame.src = `${src}#page=${page}&zoom=${zoomSelect.value}`;
-  }
-  setPageButtons();
-}
-
-function showPreviewFallback(error) {
-  console.error("Pratinjau PDF tidak dapat dimuat:", error);
-  preview.hidden = true;
-  frame.hidden = false;
-  previewStatus.textContent = "Pratinjau tidak dapat dimuat. Buka PDF di tab baru atau unduh berkas.";
-  document.querySelector(".draft-viewer-note").textContent = "Pratinjau PDF tidak tersedia di perangkat ini. Unduh PDF untuk membukanya di aplikasi pembaca.";
-}
-
-async function startMobilePreview() {
-  if (!isNarrow.matches) return;
-  preview.hidden = false;
-  frame.hidden = true;
-  previewStatus.textContent = "Memuat pratinjau naskah…";
-  try {
-    const pdfjs = await import(`${pdfJsBase}pdf.min.mjs`);
-    pdfjs.GlobalWorkerOptions.workerSrc = `${pdfJsBase}pdf.worker.min.mjs`;
-    const url = new URL(src, document.baseURI).href;
-    pdfDocument = await pdfjs.getDocument({ url }).promise;
-    pageSelect.replaceChildren();
-    for (let i = 1; i <= pdfDocument.numPages; i++) {
-      const option = document.createElement("option");
-      option.value = String(i);
-      option.textContent = String(i);
-      pageSelect.append(option);
-    }
-    pageSelect.value = "1";
-    previewStatus.textContent = `Naskah siap dibaca · ${pdfDocument.numPages} halaman`;
-    await renderPreviewPage();
-    if ("ResizeObserver" in window) {
-      resizeObserver = new ResizeObserver(() => renderPreviewPage().catch(showPreviewFallback));
-      resizeObserver.observe(preview);
-    }
-  } catch (error) {
-    showPreviewFallback(error);
-  }
-}
-
-pageSelect.addEventListener("change", navigate);
-zoomSelect.addEventListener("change", navigate);
-document.getElementById("pdf-prev").addEventListener("click", () => {
-  pageSelect.value = String(Math.max(1, Number(pageSelect.value) - 1));
-  navigate();
-});
-document.getElementById("pdf-next").addEventListener("click", () => {
-  const total = pdfDocument?.numPages || totalFallback;
-  pageSelect.value = String(Math.min(total, Number(pageSelect.value) + 1));
-  navigate();
-});
-setPageButtons();
-startMobilePreview();
-isNarrow.addEventListener("change", () => {
-  if (isNarrow.matches) startMobilePreview();
-  else {
-    preview.hidden = true;
-    frame.hidden = false;
-    resizeObserver?.disconnect();
-    navigate();
-  }
-});
-
-document.getElementById("pdf-fullscreen").addEventListener("click", async () => {
-  const target = document.querySelector(".draft-viewer-full");
-  const note = document.querySelector(".draft-viewer-note");
-  try {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else await target.requestFullscreen();
-  } catch {
-    note.textContent = "Mode layar penuh tidak tersedia di browser ini. Gunakan Unduh PDF untuk membuka berkas di aplikasi pembaca.";
-  }
-});
+function pageOptions(total,selected=1){pageSelect.replaceChildren();for(let i=1;i<=total;i++){const option=document.createElement("option");option.value=String(i);option.textContent=String(i);pageSelect.append(option);}pageSelect.value=String(Math.min(selected,total));}
+function setButtons(total=pdfDocument?.numPages||current.pages){document.getElementById("pdf-prev").disabled=Number(pageSelect.value)<=1;document.getElementById("pdf-next").disabled=Number(pageSelect.value)>=total;const count=document.querySelector(".draft-page-controls label[for='pdf-page'] span");if(count)count.textContent=" dari "+total;}
+function fitScale(page,width){const base=page.getViewport({scale:1});return zoomSelect.value!=="page-fit"?Number(zoomSelect.value)/100:Math.max(.45,Math.min(1.5,(width-24)/base.width));}
+function fallback(error){console.error("Pratinjau PDF tidak dapat dimuat:",error);preview.hidden=true;frame.hidden=false;previewStatus.textContent="Pratinjau tidak dapat dimuat. Anda masih dapat mengunduh PDF.";document.querySelector(".draft-viewer-note").textContent="Pratinjau PDF tidak tersedia pada perangkat ini. Gunakan tombol Unduh PDF.";}
+async function renderPage(){if(!pdfDocument||!isNarrow.matches)return;const pg=await pdfDocument.getPage(Number(pageSelect.value)),surface=canvas.parentElement,width=surface.clientWidth||preview.clientWidth||window.innerWidth,scale=fitScale(pg,width),viewport=pg.getViewport({scale}),out=Math.min(window.devicePixelRatio||1,2);if(renderTask){renderTask.cancel();renderTask=null;}canvas.width=Math.ceil(viewport.width*out);canvas.height=Math.ceil(viewport.height*out);canvas.style.width=Math.ceil(viewport.width)+"px";canvas.style.height=Math.ceil(viewport.height)+"px";canvas.setAttribute("aria-label","Halaman "+pageSelect.value+" dari "+pdfDocument.numPages+" "+current.title);const context=canvas.getContext("2d",{alpha:false});context.setTransform(out,0,0,out,0,0);renderTask=pg.render({canvasContext:context,viewport});try{await renderTask.promise;previewStatus.textContent="Halaman "+pageSelect.value+" dari "+pdfDocument.numPages;}catch(error){if(error?.name!=="RenderingCancelledException")throw error;}finally{renderTask=null;}setButtons(pdfDocument.numPages);}
+function navigate(){const page=Number(pageSelect.value||1);if(isNarrow.matches&&pdfDocument)renderPage().catch(fallback);else frame.src=current.src+"#page="+page+"&zoom="+zoomSelect.value;setButtons();}
+async function loadMobile(){const token=++loadToken;if(!isNarrow.matches)return;preview.hidden=false;frame.hidden=true;previewStatus.textContent="Memuat pratinjau "+current.title+"…";try{pdfjsPromise ||= import(pdfJsBase+"pdf.min.mjs");const pdfjs=await pdfjsPromise;pdfjs.GlobalWorkerOptions.workerSrc=pdfJsBase+"pdf.worker.min.mjs";const old=pdfDocument;pdfDocument=null;if(old)await old.destroy();const next=await pdfjs.getDocument({url:new URL(current.src,document.baseURI).href}).promise;if(token!==loadToken){await next.destroy();return;}pdfDocument=next;pageOptions(next.numPages);await renderPage();previewStatus.textContent=current.title+" siap dibaca · "+next.numPages+" halaman";resizeObserver?.disconnect();if("ResizeObserver"in window){resizeObserver=new ResizeObserver(()=>renderPage().catch(fallback));resizeObserver.observe(preview);}}catch(error){if(token===loadToken)fallback(error);}}
+function chooseDocument(){current=documents[select.value]||documents.seminar;title.textContent=current.title;kind.textContent=current.kind;description.textContent=current.description;document.title=current.title+" | Ruang Data Sumatera";download.href=current.src;download.setAttribute("download",current.src.split("/").pop());frame.title="Pratinjau PDF · "+current.title;frame.hidden=false;preview.hidden=true;pageOptions(current.pages);pageSelect.value="1";setButtons();history.replaceState(null,"",location.pathname+"?dokumen="+encodeURIComponent(select.value));if(pdfDocument){pdfDocument.destroy();pdfDocument=null;}if(isNarrow.matches)loadMobile();else navigate();}
+select.value=new URLSearchParams(location.search).get("dokumen") in documents?new URLSearchParams(location.search).get("dokumen"):"seminar";
+select.addEventListener("change",chooseDocument);pageSelect.addEventListener("change",navigate);zoomSelect.addEventListener("change",navigate);
+document.getElementById("pdf-prev").addEventListener("click",()=>{pageSelect.value=String(Math.max(1,Number(pageSelect.value)-1));navigate();});
+document.getElementById("pdf-next").addEventListener("click",()=>{pageSelect.value=String(Math.min(pdfDocument?.numPages||current.pages,Number(pageSelect.value)+1));navigate();});
+document.getElementById("pdf-fullscreen").addEventListener("click",async()=>{try{const target=document.querySelector(".draft-viewer-full");if(document.fullscreenElement)await document.exitFullscreen();else await target.requestFullscreen();}catch{document.querySelector(".draft-viewer-note").textContent="Mode layar penuh tidak tersedia pada browser ini. Gunakan Unduh PDF untuk menyimpan berkas.";}});
+chooseDocument();isNarrow.addEventListener("change",()=>{if(isNarrow.matches)loadMobile();else{loadToken++;preview.hidden=true;frame.hidden=false;resizeObserver?.disconnect();navigate();}});

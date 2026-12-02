@@ -1,5 +1,7 @@
 # Dokumen publik
 
-`draft-seminar-hasil.pdf` adalah naskah Seminar Hasil yang menjadi sumber final untuk ringkasan hasil dan informasi model pada Dashboard Tesis. Berkas disalin tanpa perubahan dari dokumen yang diberikan. Metadata PDF dipertahankan sesuai konfirmasi pemilik.
+draft-seminar-hasil.pdf adalah naskah Seminar Hasil yang menjadi rujukan utama untuk ringkasan hasil dan informasi model pada Dashboard Tesis.
 
-Sebelum mengganti dokumen publik, pastikan isi dan metadata memang boleh dibagikan melalui GitHub Pages.
+artikel-jurnal.pdf adalah naskah publikasi ilmiah yang disiapkan dari berkas revisi jurnal. draf-tesis.pdf adalah draf tesis untuk persiapan sidang, bukan tesis final. Ketiga dokumen tersedia melalui satu pembaca PDF pada halaman Draft.
+
+Berkas PDF dipublikasikan agar dapat dibaca langsung dari dashboard. Sebelum mengganti dokumen, pastikan isi dan metadata memang boleh dibagikan melalui GitHub Pages.
