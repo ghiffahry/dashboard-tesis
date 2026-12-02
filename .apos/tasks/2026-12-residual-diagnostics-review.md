@@ -1,10 +1,10 @@
 # Penyempurnaan diagnostik galat spasial-temporal
 
 - ID: 2026-12-residual-diagnostics-review
-- Status: Completed
+- Status: In Progress
 - Owner: Codex
 - Prioritas: Tinggi
-- Tujuan: menyajikan scatterplot galat spasial dan PACF galat waktu dari Materi Bimbingan 3 dengan skala, filter, serta ringkasan yang dapat ditafsirkan.
+- Tujuan: menyajikan scatterplot dan tabel Moran galat per tahun, ringkasan PACF antarwilayah, serta PACF per wilayah dengan filter yang konsisten.
 
 ## Kriteria selesai
 - Pilihan model, bobot, tahun, dan lag sesuai struktur berkas referensi.
@@ -13,6 +13,8 @@
 - Median, rentang kuartil, batas acuan, serta jumlah wilayah di luar batas terbaca tanpa hover.
 - Warna mengikuti sistem biru dashboard untuk tema terang dan gelap.
 - Grafik dan kontrol dapat dipakai pada layar ponsel.
+- Tabel Moran menampilkan statistik, p mentah, status p < 0,05, dan jumlah wilayah untuk setiap tahun; pemilihan tahun memperbarui scatterplot.
+- PACF individual dapat difilter menurut kabupaten/kota, model, dan bobot; kontrol sejajar dan terbaca di desktop/ponsel.
 
 ## Pemeriksaan sumber
 - pacf_per_daerah.csv: 1.232 baris, 8 fit, 154 wilayah per fit, lag 1–4.

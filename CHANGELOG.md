@@ -1,5 +1,12 @@
 # Catatan perubahan
 
+## 1.4.14 - 2026-12-02
+
+- Menambahkan tabel Moran galat per tahun yang mengikuti filter model dan bobot; klik tahun untuk memperbarui scatterplot.
+- Menambahkan grafik dan tabel PACF tiap kabupaten/kota dengan filter wilayah, model, dan bobot.
+- Mempertahankan kartu ringkasan PACF antarwilayah dan merapikan posisi label kontrol.
+
+
 ## 1.4.13 - 2026-12-02
 
 - Membuat plot diagnostik Moran dan PACF mengikuti lebar layar ponsel tanpa potong horizontal.

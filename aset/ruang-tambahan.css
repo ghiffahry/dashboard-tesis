@@ -129,3 +129,26 @@ body main.draft-main.draft-clean-main{display:flex!important;flex-direction:colu
 .pacf-count-track{grid-column:1/-1;height:5px;overflow:hidden;border-radius:5px;background:var(--line)}.pacf-count-track i{display:block;height:100%;border-radius:inherit;background:var(--brand)}.pacf-count-item>small{grid-column:1/-1;margin-top:-5px}
 #pacf-weight-help{max-width:220px;color:var(--muted);font-size:10px;font-weight:400;line-height:1.35}.resid-point-detail{min-height:22px;margin:8px 0;color:var(--ink);font-size:12px}#resid-scatter circle:focus{outline:none;stroke:var(--fokus);stroke-width:3}
 @media(max-width:700px){.residual-card{overflow-x:hidden}.residual-plot{width:100%;min-width:0;max-width:100%}.pacf-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.residual-controls label{align-content:start}}
+
+/* Diagnostik residual: kontrol sejajar, tabel Moran, dan PACF tiap wilayah. */
+.residual-controls{align-items:flex-start}
+.residual-controls label{align-content:start}
+.residual-table-section{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.residual-table-section .card-heading{align-items:center;justify-content:space-between;margin-bottom:10px}
+.residual-table-section h3{margin:0;font-size:16px}
+.residual-table-wrap{width:100%;max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.residual-table{width:100%;min-width:620px;border-collapse:collapse;color:var(--ink);font-size:12px;font-variant-numeric:tabular-nums}
+.residual-table th,.residual-table td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+.residual-table th{position:sticky;top:0;background:var(--blue-pale);color:var(--brand-dark);font-size:10px;letter-spacing:.04em;text-transform:uppercase;z-index:1}
+.residual-table tbody tr:last-child td{border-bottom:0}
+.residual-table tbody tr.is-current{background:var(--blue-pale)}
+.residual-table .is-significant{color:var(--brand-dark);font-weight:750}
+.residual-table .outside-bound{color:var(--alert);font-weight:750}
+.residual-table .not-significant{color:var(--muted)}
+.resid-year-link{padding:3px 7px;border:0;border-radius:6px;background:transparent;color:var(--brand-dark);font:inherit;font-weight:750;cursor:pointer}
+.resid-year-link:hover,.resid-year-link:focus-visible{background:var(--surface);outline:2px solid var(--fokus);outline-offset:1px}
+.pacf-area-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;width:min(100%,760px);gap:10px}
+.pacf-area-controls label{min-width:0}
+.pacf-area-controls select{width:100%;min-width:0;max-width:none}
+.pacf-area-table{min-width:460px}
+@media(max-width:700px){.residual-controls{align-items:start}.residual-controls label{align-content:start}.residual-table-section .card-heading{align-items:flex-start;flex-direction:column}.residual-table{min-width:620px}.pacf-area-controls{grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.pacf-area-controls label:last-child{grid-column:1/-1}.pacf-area-controls select{min-width:0}}
