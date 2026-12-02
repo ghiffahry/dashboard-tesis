@@ -6,7 +6,7 @@
  * Nama cache menyertakan versi build; activate menghapus cache versi lama.
  */
 
-const VERSI_BAWAAN = "site-88a1fc8a8eaa";
+const VERSI_BAWAAN = "site-21e0709c48f4";
 
 /**
  * Aset inti: wajib tersedia saat install. Kegagalan addAll dicatat dan
