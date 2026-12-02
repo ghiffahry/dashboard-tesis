@@ -1,5 +1,8 @@
 # Catatan perubahan
 
+## 1.4.11 - 2026-12-02
+
+- Mengoptimalkan poster A0 untuk pembacaan layar dan ponsel, dengan dimensi halaman tetap.
 ## 1.4.10 - 2026-12-02
 
 - Menambahkan poster ilmiah sebagai pilihan keempat pada pembaca PDF Draft.
@@ -131,6 +134,7 @@ Rilis pertama Dashboard Tesis sebagai situs statis GitHub Pages.
 ### Catatan metodologis
 
 Hasil dashboard bersifat deskriptif dan asosiatif. Moran global dan LISA tidak mengukur pengaruh kausal. Ringkasan wilayah tidak sama dengan estimasi penduduk berbobot.
+
 
 
 
