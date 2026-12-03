@@ -1,23 +1,30 @@
 const fits=[
- {model:"M1",structure:"Area IID · waktu IID",weight:"Tidak digunakan",seconds:612.6,range:"385,4–825,3 detik",iterations:null,converged:true},
- {model:"M2",structure:"Area IID · waktu AR(1)",weight:"Tidak digunakan",seconds:1134.9,range:"779,5–1.440,6 detik",iterations:null,converged:true},
- {model:"M3",structure:"Area SAR · waktu IID",weight:"KNN 5",seconds:450.2,range:null,iterations:null,converged:true},
- {model:"M3",structure:"Area SAR · waktu IID",weight:"Jarak 110 km",seconds:826.8,range:null,iterations:null,converged:true},
- {model:"M3",structure:"Area SAR · waktu IID",weight:"Queen",seconds:705.5,range:null,iterations:null,converged:true},
- {model:"M4",structure:"Area SAR · waktu AR(1)",weight:"KNN 5",seconds:6054.4,range:null,iterations:null,converged:true},
- {model:"M4",structure:"Area SAR · waktu AR(1)",weight:"Jarak 110 km",seconds:7794.6,range:null,iterations:null,converged:true},
- {model:"M4",structure:"Area SAR · waktu AR(1)",weight:"Queen",seconds:7690.3,range:null,iterations:null,converged:true},
-];
-const $=id=>document.getElementById(id),filter=$("compute-filter");
-const fmt=n=>new Intl.NumberFormat("id-ID",{minimumFractionDigits:1,maximumFractionDigits:1}).format(n);
+{model:"M1",structure:"Area IID · waktu IID",weight:"Tidak digunakan",seconds:612.6,range:"385,4–825,3",logTimes:"433,8 · 400,2 · 401,0 detik (tiga berkas notebook)",iterations:251,converged:true,ll:5746.69,aic:-11453.38,bic:-11344.68,caic:-12861.18},
+{model:"M2",structure:"Area IID · waktu AR(1)",weight:"Tidak digunakan",seconds:1134.9,range:"779,5–1.440,6",logTimes:"881,5 · 798,6 · 741,7 detik (tiga berkas notebook)",iterations:187,converged:true,ll:6136.94,aic:-12231.88,bic:-12117.74,caic:-14821.45},
+{model:"M3",structure:"Area SAR · waktu IID",weight:"KNN 5",seconds:450.2,range:null,logTimes:"498,5 detik",iterations:517,converged:true,ll:5774.46,aic:-11506.93,bic:-11392.80,caic:-12893.11},
+{model:"M3",structure:"Area SAR · waktu IID",weight:"Jarak 110 km",seconds:826.8,range:null,logTimes:"607,1 detik",iterations:435,converged:true,ll:5774.98,aic:-11507.96,bic:-11393.83,caic:-12891.22},
+{model:"M3",structure:"Area SAR · waktu IID",weight:"Queen",seconds:705.5,range:null,logTimes:"351,4 detik",iterations:429,converged:true,ll:5769.26,aic:-11496.51,bic:-11382.38,caic:-12887.37},
+{model:"M4",structure:"Area SAR · waktu AR(1)",weight:"KNN 5",seconds:6054.4,range:null,logTimes:"5.299,4 detik",iterations:417,converged:true,ll:6169.44,aic:-12294.87,bic:-12175.31,caic:-14963.73},
+{model:"M4",structure:"Area SAR · waktu AR(1)",weight:"Jarak 110 km",seconds:7794.6,range:null,logTimes:"5.198,5 detik",iterations:213,converged:true,ll:6169.29,aic:-12294.57,bic:-12175.01,caic:-14963.31},
+{model:"M4",structure:"Area SAR · waktu AR(1)",weight:"Queen",seconds:7690.3,range:null,logTimes:"6.797,9 detik",iterations:289,converged:true,ll:6162.90,aic:-12281.80,bic:-12162.23,caic:-14962.95}];
+const $=id=>document.getElementById(id),filter=$("compute-filter"),criterion=$("compute-criterion"),search=$("compute-search");
+const fmt=(n,d=2)=>new Intl.NumberFormat("id-ID",{minimumFractionDigits:d,maximumFractionDigits:d}).format(n);
+const criteria={ll:{label:"log-likelihood",key:"ll",best:"max"},aic:{label:"AIC",key:"aic",best:"min"},bic:{label:"BIC",key:"bic",best:"min"},caic:{label:"cAIC",key:"caic",best:"min"}};
+let sortKey="caic",sortDir=1;
+function getRows(){const m=filter?.value||"semua",q=(search?.value||"").trim().toLocaleLowerCase("id");return fits.filter(x=>(m==="semua"||x.model===m)&&(!q||(x.model+" "+x.structure+" "+x.weight).toLocaleLowerCase("id").includes(q)));}
+function bestFit(rows,key){const c=criteria[key];return [...rows].sort((a,b)=>c.best==="min"?a[c.key]-b[c.key]:b[c.key]-a[c.key]);}
 function render(){
- const selected=filter?.value||"semua",rows=selected==="semua"?fits:fits.filter(x=>x.model===selected);
- const totalSeconds=rows.reduce((a,x)=>a+x.seconds,0),ok=rows.filter(x=>x.converged).length;
- const cards=[["Fit model",rows.length,"dari delapan kecocokan"],["Total waktu",`${fmt(totalSeconds/60)} menit`,"akumulasi waktu pada grafik"],["Konvergen",`${ok}/${rows.length}`,"sesuai catatan hasil tesis"],["Iterasi", "Tidak dilaporkan", "angka iterasi tidak tersedia"]];
- $("compute-kpis").replaceChildren(...cards.map(([label,value,note])=>{const e=document.createElement("article");e.className="compute-kpi";const l=document.createElement("span"),v=document.createElement("strong"),n=document.createElement("small");l.textContent=label;v.textContent=value;n.textContent=note;e.append(l,v,n);return e;}));
- const max=Math.max(...rows.map(x=>x.seconds));
- const chart=$("compute-chart");chart.replaceChildren(...rows.map((item,index)=>{const row=document.createElement("div");row.className="compute-row";row.setAttribute("role","listitem");const name=document.createElement("div");name.className="compute-row-name";const model=document.createElement("strong");model.textContent=item.model;const detail=document.createElement("span");detail.textContent=`${item.weight} · ${item.structure}`;name.append(model,detail);const track=document.createElement("div");track.className="compute-track";track.setAttribute("role","img");track.setAttribute("aria-label",`${fmt(item.seconds)} detik`);const bar=document.createElement("i");bar.style.width=`${item.seconds/max*100}%`;bar.style.setProperty("--compute-order",index);track.append(bar);const value=document.createElement("b");value.textContent=`${fmt(item.seconds)} dtk`;const status=document.createElement("span");status.className="compute-status is-ok";status.textContent="Konvergen";row.append(name,track,value,status);return row;}));
- const body=$("compute-table-body");body.replaceChildren(...rows.map(item=>{const tr=document.createElement("tr");[item.model,item.structure,item.weight,fmt(item.seconds),item.range||"Satu pengukuran", "Tidak dilaporkan",item.converged?"Konvergen":"Tidak konvergen"].forEach(v=>{const td=document.createElement("td");td.textContent=v;tr.append(td);});return tr;}));
- chart.setAttribute("aria-label",`Waktu komputasi untuk ${rows.length} fit model.`);
+ const rows=getRows(),key=criterion?.value||"caic",spec=criteria[key],rank=bestFit(rows,key),winner=rank[0],next=rank[1];
+ const stats=[["Fit tampil",rows.length,"dari delapan kecocokan"],["Akumulasi waktu",fmt(rows.reduce((s,x)=>s+x.seconds,0)/60,1)+" menit","jumlah durasi yang ditampilkan"],["Konvergen",rows.filter(x=>x.converged).length+"/"+rows.length,"menurut ringkasan naskah"],["Iterasi",rows.length?Math.min(...rows.map(x=>x.iterations))+"–"+Math.max(...rows.map(x=>x.iterations)):"—","dari objek fit tersimpan"]];
+ $("compute-kpis").replaceChildren(...stats.map(a=>{const e=document.createElement("article");e.className="compute-kpi";const l=document.createElement("span"),v=document.createElement("strong"),n=document.createElement("small");l.textContent=a[0];v.textContent=a[1];n.textContent=a[2];e.append(l,v,n);return e;}));
+ const best=$("compute-best");best.replaceChildren();if(winner){const b=document.createElement("strong"),p=document.createElement("span");b.textContent="Terpilih menurut "+spec.label+": "+winner.model+" · "+winner.weight;p.textContent=next?" Selisih terhadap posisi berikutnya: "+fmt(Math.abs(next[spec.key]-winner[spec.key]))+".":"";best.append(b,p);}
+ const max=Math.max(...rows.map(x=>x.seconds),1);
+ $("compute-chart").replaceChildren(...rows.map((x,i)=>{const r=document.createElement("div");r.className="compute-row";r.setAttribute("role","listitem");const n=document.createElement("div");n.className="compute-row-name";const b=document.createElement("strong"),s=document.createElement("span");b.textContent=x.model+" · "+x.weight;s.textContent=x.structure;n.append(b,s);const t=document.createElement("div");t.className="compute-track";t.setAttribute("role","img");t.setAttribute("aria-label",fmt(x.seconds,1)+" detik");const bar=document.createElement("i");bar.style.width=(x.seconds/max*100)+"%";bar.style.setProperty("--compute-order",i);t.append(bar);const val=document.createElement("b");val.textContent=fmt(x.seconds,1)+" dtk";const st=document.createElement("span");st.className="compute-status is-ok";st.textContent=x.converged?"Konvergen":"Belum konvergen";r.append(n,t,val,st);return r;}));
+ const sorted=[...rows].sort((a,b)=>{let x=a[sortKey],y=b[sortKey];return sortDir*(typeof x==="string"?x.localeCompare(y,"id"):x-y);});
+ const body=$("compute-table-body");body.replaceChildren(...sorted.map(x=>{const tr=document.createElement("tr");if(x===winner)tr.classList.add("compute-best-row");const time=x.range?fmt(x.seconds,1)+" · rentang "+x.range:fmt(x.seconds,1);const values=[x.model+" · "+x.structure,x.weight,time,x.logTimes,String(x.iterations),x.converged?"Konvergen":"Belum konvergen",fmt(x.ll),fmt(x.aic),fmt(x.bic),fmt(x.caic),fmt(Math.abs(x[spec.key]-winner[spec.key]))];values.forEach((v,i)=>{const td=document.createElement("td");td.textContent=v;if(i===9&&x===winner){const tag=document.createElement("span");tag.className="compute-winner-tag";tag.textContent="Terbaik";td.append(" ",tag);}tr.append(td);});body.append(tr);}));
+ $("compute-chart").setAttribute("aria-label","Waktu komputasi untuk "+rows.length+" fit model.");
+ $("compute-source-note").textContent="Metrik mengikuti tabel hasil pada dashboard. Waktu naskah mengikuti Gambar 16. Waktu sesi notebook dipisahkan sebagai rekaman lain. Tanggal proses dan perangkat tidak disimpan dalam sumber. Iterasi mengikuti objek fit tersimpan.";
 }
-filter?.addEventListener("change",render);render();
+filter?.addEventListener("change",render);criterion?.addEventListener("change",render);search?.addEventListener("input",render);
+document.querySelectorAll("#compute-fit-table th[data-sort]").forEach(th=>th.querySelector("button")?.addEventListener("click",()=>{const k=th.dataset.sort;if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;}document.querySelectorAll("#compute-fit-table th").forEach(x=>x.removeAttribute("aria-sort"));th.setAttribute("aria-sort",sortDir===1?"ascending":"descending");render();}));
+render();
