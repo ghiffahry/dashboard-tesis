@@ -80,8 +80,14 @@ export function renderShell(halamanAktif, opsi = {}) {
   });
   kepala?.querySelectorAll("nav a").forEach((tautan) => {
     tautan.addEventListener("click", () => {
-      const query = globalThis.location?.search || "";
-      if (query) tautan.href += query;
+      const current = new URL(globalThis.location?.href || tautan.href);
+      const target = new URL(tautan.href, current);
+      const stateKeys = ["tahun", "peubah", "provinsi", "lisa"];
+      stateKeys.forEach((key) => {
+        const value = current.searchParams.get(key);
+        if (value && !target.searchParams.has(key)) target.searchParams.set(key, value);
+      });
+      tautan.href = target.pathname + target.search + target.hash;
     });
   });
   return kepala;

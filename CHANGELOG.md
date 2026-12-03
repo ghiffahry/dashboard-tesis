@@ -1,5 +1,13 @@
 # Catatan perubahan
 
+## 1.4.18 - 2026-12-03
+
+- Menyinkronkan filter indikator, tahun, dan wilayah terpilih antarlaman melalui URL dan penyimpanan lokal.
+- Menambahkan ekspor grafik ke SVG/PNG dan tabel ke CSV.
+- Menambahkan panduan baca yang dapat dibuka pada kartu grafik dan tabel.
+- Merapikan kontrol dan menu unduh untuk layar ponsel.
+
+
 ## 1.4.17 - 2026-12-02
 
 - Melengkapi dimensi Komputasi dengan delapan durasi pendugaan dari Gambar 16, rentang pengulangan M1 dan M2, status konvergensi, dan catatan parameter yang mencapai batas.

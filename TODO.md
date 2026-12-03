@@ -2,6 +2,13 @@
 
 Backlog ini mengumpulkan gagasan pengembangan sebelumnya. Fitur yang sudah berjalan ditandai selesai. Prioritas tinggi berfokus pada audit statistika, keterbacaan grafik, dan konsistensi desktop dengan ponsel.
 
+## Pengalaman pengguna
+
+- [x] Sinkronkan tahun, indikator, dan wilayah terpilih antarhalaman melalui URL dan penyimpanan lokal.
+- [x] Sediakan unduh grafik SVG/PNG dan tabel CSV dari kartu visualisasi.
+- [x] Tambahkan panduan baca yang dapat dibuka pada grafik dan tabel.
+- [x] Atur ulang kontrol ekspor dan tabel agar tetap dapat digunakan pada ponsel.
+
 ## Peta
 
 - [x] Gunakan biru tua IPB sebagai aksen antarmuka dan tambahkan lambang IPB pada header.

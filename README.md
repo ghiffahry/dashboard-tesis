@@ -1,6 +1,6 @@
 # Dashboard Tesis
 
-Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.17**.
+Dashboard statis untuk mengeksplorasi indikator 154 kabupaten/kota di Sumatera, 2015-2025. Rilis proyek: **1.4.18**.
 
 ## Pratinjau lokal
 
@@ -15,7 +15,7 @@ Jalankan `python alat/serve.py`, lalu buka `http://localhost:8000`. Untuk memban
 - **Metode:** Model Campuran Beta Spatio-Temporal, dengan M1–M4 sesuai naskah dan alias M5 untuk M4 pada kode stmmlib. Delapan fit, komponen ragam, 16 koefisien, sensitivitas bobot, logLik/AIC/BIC/cAIC, rumus Moran/LISA, kamus data, dan jaringan tetangga. Moran/LISA eksploratif dipisahkan dari hasil model.
 
 
-Halaman dirancang responsif untuk desktop dan ponsel. Pilihan indikator/tahun dibawa dalam URL jika relevan.
+Filter indikator dan tahun tersinkron lewat URL saat berpindah halaman. Wilayah terpilih tetap tampil di Beranda dan Analisis, dan bisa dibuka kembali pada peta. Grafik dapat diunduh sebagai SVG atau PNG, tabel sebagai CSV, dan tiap visual memiliki panduan baca yang dapat dibuka. Tata letak kontrol dan ekspor menyesuaikan layar ponsel.
 
 ## GitHub Pages
 
