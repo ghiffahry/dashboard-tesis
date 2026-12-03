@@ -81,7 +81,11 @@
     details.append(options);
     const tools = document.createElement("div"); tools.className = "ux-card-tools"; tools.append(guide, details);
     const heading = card.querySelector(":scope > .card-heading, .card-heading");
-    if (heading) heading.append(tools); else card.insertBefore(tools, charts[0] || tables[0]);
+    if (heading) heading.append(tools); else {
+      let firstVisual = charts[0] || tables[0];
+      while (firstVisual && firstVisual.parentElement !== card) firstVisual = firstVisual.parentElement;
+      if (firstVisual) card.insertBefore(tools, firstVisual); else card.append(tools);
+    }
   }
   function addSelectedArea() {
     if (document.body.classList.contains("body-peta")) return;

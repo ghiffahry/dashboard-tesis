@@ -5,7 +5,7 @@ from datetime import datetime, timezone
 ROOT = Path(__file__).resolve().parent
 PAGES = ("index.html", "peta.html", "analisis.html", "metode.html", "draft.html", "sw.js")
 DATA = ("build-info.json", "indikator.json", "moran.json", "nilai-wilayah-tahunan.json",
-        "peringkat.json", "sebaran.json", "seri-tahunan.json", "sumatera.geojson", "sumatera.geojson.gz", "scatter-moran.json", "tetangga.json", "diagnostik-galat.json")
+        "peringkat.json", "sebaran.json", "seri-tahunan.json", "sumatera.geojson", "sumatera.geojson.gz", "scatter-moran.json", "tetangga.json", "diagnostik-galat.json", "model-campuran-beta.json")
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", default="_site")
